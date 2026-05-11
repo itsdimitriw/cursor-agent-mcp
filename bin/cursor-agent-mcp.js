@@ -109,7 +109,7 @@ const tools = [
   {
     name: "start_task",
     description:
-      "Start a background Cursor Agent job and return a job id. This is the recommended path for website generation/editing.",
+      "Start a background Cursor Agent job and return a job id. This is the recommended path for long-running edit tasks.",
     inputSchema: {
       type: "object",
       required: ["prompt"],
@@ -727,7 +727,7 @@ function createJob(args, sourceTool) {
 
   const providerLogPath = args.logPath
     ? resolveWorkspacePath(workspace, args.logPath, "logPath")
-    : join(jobsDir, `${jobId}.provider-invoke.log`);
+    : join(jobsDir, `${jobId}.provider.log`);
   mkdirSync(dirname(providerLogPath), { recursive: true });
 
   for (const commandSpec of args.postCommands || []) {

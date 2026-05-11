@@ -6,7 +6,7 @@ jobs/
 *.stdout
 *.stderr
 *.result.json
-*.provider-invoke.log
+*.provider.log
 *.prompt.md
 *.restricted-cursor/
 *.cursor-runtime/

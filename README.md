@@ -10,12 +10,12 @@ checks, write-scope reporting, and cancellation.
 
 This is useful when your main agent needs occasional access to models available
 through Cursor Agent, including Claude Sonnet and Claude Opus model variants,
-while still keeping long-running generation work observable and recoverable.
+while still keeping long-running work observable and recoverable.
 
 ## Status
 
 Experimental but usable. The implementation was built for local agent-to-agent
-handoffs and has been hardened around long-running website generation tasks.
+handoffs through the Cursor Agent CLI.
 
 This project is unofficial and is not affiliated with Cursor, Anthropic, or
 OpenAI.
@@ -88,7 +88,7 @@ Direct synchronous calls are fragile for long tasks:
 - The caller can lose the job id and therefore lose access to stdout/stderr.
 - Prompts passed as command-line arguments can leak through process listings.
 - A prompt-level "write only here" instruction is not enforceable by itself.
-- Retrying a timed-out generation can start two agents in the same directory.
+- Retrying timed-out work can start two agents in the same directory.
 
 This server wraps each Cursor invocation in a persisted job record before the
 process starts. Prompts are written to a per-job prompt file, logs are retained,
@@ -112,78 +112,11 @@ The server creates per-job Cursor config/data directories under the jobs
 directory. This avoids writing runtime state into the user's normal Cursor data
 folder while preserving Cursor CLI authentication.
 
-## Recommended Website Generation Flow
-
-Use background jobs for long edit/generation tasks:
-
-1. Call `health_check`.
-2. Call `start_task`.
-3. Poll `job_status`.
-4. Use `tail_job` for incremental logs.
-5. Call `job_result` after completion.
-6. Verify `changedFiles`, `contractOk`, `writeScopeOk`, and post-command
-   results.
-
-Example MCP arguments for a controlled Astro generation task:
-
-```json
-{
-  "workspace": "/path/to/site",
-  "model": "claude-opus-4-7-thinking-high",
-  "skillFile": "website generation skill.md",
-  "mode": "agent",
-  "allowEdits": true,
-  "allowedWriteRoots": [
-    "/path/to/site"
-  ],
-  "expectedFiles": [
-    "build-summary.json",
-    "provider-invoke.log",
-    "package.json",
-    "src/pages/index.astro"
-  ],
-  "requiredJsonFields": {
-    "build-summary.json": [
-      "ok",
-      "provider",
-      "changedFiles"
-    ]
-  },
-  "postCommands": [
-    {
-      "command": "npm",
-      "args": ["run", "build"],
-      "cwd": ".",
-      "timeoutMs": 120000
-    }
-  ],
-  "lockKey": "site:website-generation",
-  "idempotencyKey": "site:website-generation:v1",
-  "maxRuntimeMs": 1800000,
-  "restrictedMode": true,
-  "prompt": "Generate the website according to the project brief."
-}
-```
-
 ## Skill Files
 
 Use `skillFile` to inject a task-specific `SKILL.md`-style file into the prompt
-passed to Cursor Agent:
-
-```json
-{
-  "workspace": "/path/to/project",
-  "model": "claude-opus-4-7-thinking-high",
-  "skillFile": "skills/website-generation/SKILL.md",
-  "mode": "agent",
-  "allowEdits": true,
-  "allowedWriteRoots": ["/path/to/project"],
-  "prompt": "Build the landing page described in the brief."
-}
-```
-
-`skillFile` paths are resolved inside the workspace and are rejected if they
-escape the workspace.
+passed to Cursor Agent. `skillFile` paths are resolved inside the workspace and
+are rejected if they escape the workspace.
 
 ## Safety Features
 
