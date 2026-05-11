@@ -1,0 +1,19 @@
+node_modules/
+.DS_Store
+
+# Local runtime output.
+jobs/
+*.stdout
+*.stderr
+*.result.json
+*.provider-invoke.log
+*.prompt.md
+*.restricted-cursor/
+*.cursor-runtime/
+
+# Local environment and editor state.
+.env
+.env.*
+.cursor/
+.vscode/
+.idea/

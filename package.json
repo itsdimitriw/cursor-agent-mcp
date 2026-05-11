@@ -1,0 +1,22 @@
+{
+  "name": "cursor-agent-mcp",
+  "version": "0.2.1",
+  "private": false,
+  "type": "module",
+  "description": "Local MCP server for delegating Codex tasks to Cursor Agent Claude models.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ai-nuke/cursor-agent-mcp.git"
+  },
+  "bin": {
+    "cursor-agent-mcp": "./bin/cursor-agent-mcp.js"
+  },
+  "scripts": {
+    "start": "node ./bin/cursor-agent-mcp.js",
+    "smoke": "node ./scripts/smoke-test.mjs"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}
