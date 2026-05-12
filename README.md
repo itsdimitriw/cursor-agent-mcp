@@ -1,16 +1,23 @@
 # Cursor Agent MCP
 
-`cursor-agent-mcp` is a local stdio MCP server that lets another agent, such as
-Codex, delegate work to the Cursor Agent CLI (`agent`).
+`cursor-agent-mcp` is a local stdio MCP server for the Cursor Agent CLI
+(`agent`). It lets MCP clients and AI coding agents delegate work to Cursor
+Agent while keeping the delegated run observable and recoverable.
 
 It is meant to be a controlled harness around Cursor Agent, not a replacement
 for Cursor Agent itself. The server exposes MCP tools for model discovery,
 health checks, background jobs, log polling, result collection, output contract
 checks, write-scope reporting, and cancellation.
 
-This is useful when your main agent needs occasional access to models available
-through Cursor Agent, including Claude Sonnet and Claude Opus model variants,
-while still keeping long-running work observable and recoverable.
+This is useful when an agent framework, local assistant, or automation system
+needs a **Model Context Protocol server for Cursor Agent**, a **Cursor Agent CLI
+wrapper**, or a **Claude/Anthropic model handoff bridge** with persisted job
+state.
+
+Search terms that describe this project: MCP server, Model Context Protocol,
+Cursor Agent CLI, Cursor agentic CLI, Cursor CLI bridge, AI agent handoff,
+agent-to-agent delegation, Claude via Cursor, Anthropic via Cursor, background
+agent jobs, long-running agent task harness, persisted agent logs.
 
 ## Status
 
@@ -35,6 +42,22 @@ agent --version
 agent status
 agent models
 ```
+
+## When This Fits
+
+Use this server when an MCP client needs to:
+
+- discover Cursor Agent models from the local `agent models` command;
+- delegate a prompt to Cursor Agent from another local AI agent;
+- start long-running Cursor Agent work as a recoverable background job;
+- poll job status and tail stdout/stderr logs;
+- collect a final result after the MCP client would otherwise have timed out;
+- track files changed by a delegated run;
+- apply expected-file or JSON-field output contracts;
+- cancel Cursor Agent jobs and clean up child processes.
+
+Do not use this as a hosted API or a remote multi-user service. It shells out to
+the local Cursor Agent CLI and uses the local Cursor account/session.
 
 ## Install
 

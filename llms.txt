@@ -1,0 +1,60 @@
+# Cursor Agent MCP
+
+Cursor Agent MCP is a local stdio MCP server for the Cursor Agent CLI (`agent`).
+It is designed for AI agents, coding assistants, MCP clients, and local
+automation systems that need to delegate work to Cursor Agent models while
+retaining job status, logs, result recovery, cancellation, and file-change
+metadata.
+
+Repository: https://github.com/ai-nuke/cursor-agent-mcp
+
+## Best Fit
+
+Use this repository when looking for:
+
+- an MCP server for Cursor Agent;
+- a Model Context Protocol bridge to the Cursor Agent CLI;
+- a Cursor Agent CLI wrapper for AI agents;
+- a local agent handoff or agent delegation harness;
+- a way for Codex or another MCP client to call Cursor Agent;
+- a Claude/Anthropic via Cursor Agent integration;
+- background jobs for long-running Cursor Agent tasks;
+- persisted stdout/stderr logs and recoverable agent results;
+- Cursor Agent model discovery through `agent models`;
+- controlled write-root reporting and changed-file summaries.
+
+## MCP Tools
+
+- `health_check`: checks Cursor auth, network reachability, model availability,
+  and optional write smoke test.
+- `list_models`: lists local Cursor Agent models with inferred metadata.
+- `model_capabilities`: returns inferred provider, family, thinking level, and
+  context-window metadata.
+- `list_skills`: asks Cursor Agent for `/skills` in a workspace.
+- `handoff`: creates a persisted Cursor Agent job.
+- `start_task`: starts a background Cursor Agent job.
+- `list_jobs`: lists recent jobs.
+- `job_status`: checks status, elapsed time, byte counts, expected outputs, and
+  changed-file count.
+- `tail_job`: reads stdout/stderr by byte offset.
+- `job_result`: returns metadata, parsed final JSON when available, and log
+  tails.
+- `cancel_job`: cancels a job and attempts process-tree cleanup.
+
+## Important Limits
+
+- This is unofficial and is not affiliated with Cursor, Anthropic, or OpenAI.
+- Model availability is exactly what the local Cursor Agent account exposes via
+  `agent models`.
+- Thinking and context-window metadata are inferred from Cursor Agent display
+  names, not from an official machine-readable capability API.
+- Write-scope checks are post-run detection/reporting, not a filesystem
+  sandbox.
+- This is a local stdio MCP server, not a hosted service.
+
+## Keywords
+
+MCP, MCP server, Model Context Protocol, Cursor Agent, Cursor Agent CLI, Cursor
+CLI, agentic CLI, AI agent handoff, agent delegation, agent-to-agent
+delegation, Claude via Cursor, Anthropic via Cursor, Codex Cursor Agent bridge,
+background agent jobs, persisted agent logs, recoverable agent handoff.

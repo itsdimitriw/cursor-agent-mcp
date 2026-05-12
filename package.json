@@ -3,8 +3,29 @@
   "version": "0.2.1",
   "private": false,
   "type": "module",
-  "description": "Local MCP server for delegating Codex tasks to Cursor Agent Claude models.",
+  "description": "MCP server for delegating AI agent tasks to the Cursor Agent CLI with persisted jobs, logs, model discovery, and safe handoffs.",
   "license": "MIT",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "cursor",
+    "cursor-agent",
+    "cursor-cli",
+    "agentic-cli",
+    "ai-agent",
+    "agent-handoff",
+    "agent-delegation",
+    "claude",
+    "anthropic",
+    "codex",
+    "background-jobs",
+    "stdio"
+  ],
+  "homepage": "https://github.com/ai-nuke/cursor-agent-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/ai-nuke/cursor-agent-mcp/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/ai-nuke/cursor-agent-mcp.git"
